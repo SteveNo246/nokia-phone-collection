@@ -1,0 +1,22 @@
+services:
+  nokia-phone-collection:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        - COMMIT=head
+        - BUILD_TIME=0001-01-01T00:00:00Z
+    container_name: nokia-phone-db
+    restart: unless-stopped
+    environment:
+      - HBOX_LOG_LEVEL=info
+      - HBOX_AUTH_API_KEY_PEPPER=change-me-to-a-random-32-byte-string!!
+      # 如需子路径部署，取消注释:
+      # - HBOX_WEB_APP_BASE=/phones
+    ports:
+      - "7745:7745"
+    volumes:
+      # 数据持久化 — 将此目录指向 OneDrive 同步文件夹即可实现自动同步
+      - ./data:/data
+      # 可选: 直接挂载 OneDrive 目录用于备份
+      # - /path/to/OneDrive/HomeBox:/backups
